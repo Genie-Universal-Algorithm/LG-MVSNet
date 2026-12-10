@@ -14,6 +14,9 @@
   let dialogItems = [];
   let dialogIndex = 0;
   let zoom = 1;
+  let cloudItems = [], cloudIndex = 0, cloudViewer = null;
+  const cloudDisclaimer = 'For responsive interaction, point clouds are downsampled here. Full-resolution reconstructions are more complete.';
+  const cloudDialog = $('#cloud-dialog');
   const dialog = $('#image-dialog');
   const translate = key => copy[language][key] ?? copy.en[key] ?? key;
   const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -40,9 +43,21 @@
   }
 
   function renderComparison() {
+    const isCloud = ['dtu-pointcloud-comparison','tanks-distance-comparison'].includes(comparison);
+    $('#comparison-zoom').hidden = isCloud;
+    $('#comparison-clouds').hidden = !isCloud;
+    window.LG3D.destroyWithin($('#comparison-clouds'));
+    $('#comparison-clouds').replaceChildren();
+    if (isCloud) {
+      const ids = comparison === 'dtu-pointcloud-comparison' ? ['scan1','scan13'] : ['Family','Horse','Palace'];
+      $('#comparison-clouds').innerHTML = ids.map(id => cloudCard(data.gallery.find(s => s.id === id))).join('');
+      mountClouds($('#comparison-clouds'));
+    }
     const image = $('#comparison-image');
-    image.src = `assets/figures/${comparison}.webp`;
-    image.alt = copy[language].figureTitles[comparison];
+    if (!isCloud) {
+      image.src = `assets/figures/${comparison}.webp`;
+      image.alt = copy[language].figureTitles[comparison];
+    }
     // Each source has its own aspect ratio; avoid retaining the previous tab's height.
     image.removeAttribute('width');
     image.removeAttribute('height');
@@ -63,10 +78,54 @@
   function renderGallery() {
     const query = $('#scene-search').value.toLowerCase().replace(/\s/g,'');
     visibleScenes = data.gallery.filter(scene => (galleryFilter === 'all' || (galleryFilter === 'featured' ? scene.featured : scene.dataset === galleryFilter)) && (scene.id+scene.name).toLowerCase().replace(/\s/g,'').includes(query));
-    $('#gallery-grid').innerHTML = visibleScenes.map(scene => `<article class="gallery-card"><button type="button" class="gallery-image-button" data-gallery-scene="${escape(scene.id)}" aria-label="${escape(scene.name+' · '+translate('reconstruction'))}"><img src="${escape(scene.thumb)}" alt="${escape(scene.name+' · '+translate('reconstruction'))}" width="640" height="480" loading="lazy"><span class="expand-icon" aria-hidden="true">↗</span></button><div class="gallery-card-info"><h3>${escape(scene.name)}</h3><span class="dataset-tag">${escape(datasetName(scene.dataset))}</span></div></article>`).join('');
+    window.LG3D.destroyWithin($('#gallery-grid'));
+    $('#gallery-grid').innerHTML = visibleScenes.map(cloudCard).join('');
+    mountClouds($('#gallery-grid'));
     $('#gallery-empty').hidden = visibleScenes.length !== 0;
     $('#gallery-count').textContent = translate('sceneCount').replace('{count}',visibleScenes.length);
     $('#show-all').hidden = galleryFilter === 'all';
+  }
+
+  function cloudCard(scene) {
+    return `<article class="gallery-card"><div class="gallery-image-button cloud-tile"><canvas class="cloud-canvas" data-cloud="${escape(scene.id)}" aria-label="${escape(scene.name+' · '+translate('interactive3d'))}"></canvas><span class="cloud-status" role="status"></span><span class="cloud-badge">3D</span><button type="button" class="cloud-expand" data-gallery-scene="${escape(scene.id)}" aria-label="${escape(translate('open3d')+' · '+scene.name)}">↗</button></div><div class="gallery-card-info"><h3>${escape(scene.name)}</h3><span class="dataset-tag">${escape(datasetName(scene.dataset))}</span></div><p class="cloud-disclaimer" lang="en">${escape(cloudDisclaimer)}</p></article>`;
+  }
+
+  function mountClouds(root) {
+    root.querySelectorAll('canvas[data-cloud]').forEach(canvas => {
+      if (canvas.lgViewer) return;
+      window.LG3D.mount(canvas,canvas.dataset.cloud,'preview',(view,type,error) => {
+        const label = canvas.parentElement.querySelector('.cloud-status');
+        label.hidden = type === 'ready';
+        label.textContent = type === 'loading' ? translate('cloudLoading') : translate('cloudError');
+        if (error) label.title = error.message;
+      });
+    });
+  }
+
+  function updateCloudDialog() {
+    const scene = cloudItems[cloudIndex];
+    $('#cloud-title').textContent = scene.name;
+    $('#cloud-subtitle').textContent = 'LG-MVSNet · '+datasetName(scene.dataset);
+    $('#cloud-position').textContent = (cloudIndex+1)+' / '+cloudItems.length;
+    $('#cloud-prev').disabled = $('#cloud-next').disabled = cloudItems.length < 2;
+    $('#cloud-scene-select').value = scene.id;
+    $('#cloud-point-size').value = 2;
+    if (!cloudViewer) cloudViewer = window.LG3D.mount($('#cloud-canvas'),scene.id,'detail',(view,type,error) => {
+      $('#cloud-status').textContent = type === 'ready' ? view.data.meta.count.toLocaleString()+' '+translate('downsampledPoints')
+        : type === 'loading' ? translate('cloudLoading') : translate('cloudError');
+      $('#cloud-status').classList.toggle('error',type === 'error');
+      $('#cloud-status').title = error?.message || '';
+    });
+    cloudViewer.setScene(scene.id,'detail');
+  }
+
+  function openCloudScene(id,list) {
+    cloudItems = list;
+    cloudIndex = list.findIndex(scene => scene.id === id);
+    if (cloudIndex < 0) { cloudItems = data.gallery; cloudIndex = cloudItems.findIndex(s => s.id === id); }
+    $('#cloud-scene-select').innerHTML = cloudItems.map(scene => `<option value="${escape(scene.id)}">${escape(scene.name)}</option>`).join('');
+    cloudDialog.showModal();document.body.classList.add('body-dialog-open');
+    updateCloudDialog();$('#cloud-canvas').focus({preventScroll:true});
   }
 
   function sizeDialogImage() {
@@ -110,7 +169,7 @@
   }
 
   function openScene(id,list) {
-    openImages(list.map(scene => ({scene,image:scene.image})),list.findIndex(scene => scene.id === id));
+    openCloudScene(id,list);
   }
 
   function stepDialog(direction) {
@@ -185,6 +244,17 @@
   $('#zoom-reset').addEventListener('click',() => {zoom=1;sizeDialogImage();$('#dialog-view').scrollTo(0,0);});
   document.addEventListener('keydown',event => {if(!dialog.open)return;if(event.key==='ArrowLeft'){event.preventDefault();stepDialog(-1);}if(event.key==='ArrowRight'){event.preventDefault();stepDialog(1);}});
   window.addEventListener('resize',() => {if(dialog.open)sizeDialogImage();});
+  mountClouds($('.hero-showcase'));
+  $('#cloud-close').addEventListener('click',() => cloudDialog.close());
+  cloudDialog.addEventListener('close',() => {cloudViewer?.destroy();cloudViewer=null;document.body.classList.remove('body-dialog-open');});
+  $('#cloud-prev').addEventListener('click',() => {cloudIndex=(cloudIndex-1+cloudItems.length)%cloudItems.length;updateCloudDialog();});
+  $('#cloud-next').addEventListener('click',() => {cloudIndex=(cloudIndex+1)%cloudItems.length;updateCloudDialog();});
+  $('#cloud-scene-select').addEventListener('change',event => {cloudIndex=cloudItems.findIndex(s=>s.id===event.target.value);updateCloudDialog();});
+  $('#cloud-reset').addEventListener('click',() => {cloudViewer?.reset();$('#cloud-point-size').value=2;});
+  $('#cloud-fit').addEventListener('click',() => cloudViewer?.fit());
+  $('#cloud-point-size').addEventListener('input',event => {if(cloudViewer){cloudViewer.pointSize=Number(event.target.value);cloudViewer.invalidate();}});
+  $('#cloud-download').addEventListener('click',async event => {const button=event.currentTarget;button.disabled=true;try{await window.LG3D.download(cloudItems[cloudIndex].id);}catch(error){$('#cloud-status').textContent=translate('cloudError');$('#cloud-status').title=error.message;}finally{button.disabled=false;}});
+  document.addEventListener('keydown',event => {if(!cloudDialog.open)return;if(event.key==='ArrowLeft'){$('#cloud-prev').click();event.preventDefault();}if(event.key==='ArrowRight'){$('#cloud-next').click();event.preventDefault();}});
   const arxivLink = document.querySelector('#arxiv-link');
   const arxivUrl = window.LG_SITE?.arxivUrl || '';
   if (arxivLink && /^https:\/\/arxiv\.org\/abs\/\S+$/.test(arxivUrl)) {
