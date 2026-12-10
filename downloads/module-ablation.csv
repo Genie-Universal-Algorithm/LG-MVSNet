@@ -1,0 +1,14 @@
+Variant,GCFE,CGG,LGDT,Accuracy_mm,Completeness_mm,Overall_mm
+MVSFormer++,No,No,No,0.309,0.252,0.281
++ Ray,No,No,No,0.309,0.252,0.281
++ Ray + Mono,No,No,No,0.308,0.252,0.280
++ LGDT only,No,No,Yes,0.308,0.240,0.274
++ GCFE only,Yes,No,No,0.309,0.245,0.277
++ CGG only,No,Yes,No,0.300,0.256,0.278
+w/o GCFE,No,Yes,Yes,0.310,0.236,0.273
+w/o CGG,Yes,No,Yes,0.307,0.239,0.273
+Camera-Z (no Ray),Yes,Yes,Yes,0.296,0.244,0.270
+DA2 w/o LGDT,Yes,Yes,No,0.312,0.244,0.278
+UniK3D w/o LGDT,Yes,Yes,No,0.310,0.244,0.277
+DA2 full,Yes,Yes,Yes,0.298,0.244,0.271
+LG-MVSNet,Yes,Yes,Yes,0.296,0.244,0.270

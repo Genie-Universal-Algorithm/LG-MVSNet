@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="LG-MVSNet: Local Geometry-Guided Distribution Transport for Multi-View Stereo. Paper, benchmark results, and reconstructions on DTU and Tanks & Temples.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta property="og:title" content="LG-MVSNet — Local Geometry-Guided Distribution Transport">
+  <meta property="og:description" content="Transport multi-view matching evidence through local monocular geometry. Explore the method and 36 scene reconstructions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://genie-universal-algorithm.github.io/LG-MVSNet/assets/gallery/Palace.jpg">
+  <meta property="og:url" content="https://genie-universal-algorithm.github.io/LG-MVSNet/">
+  <link rel="canonical" href="https://genie-universal-algorithm.github.io/LG-MVSNet/">
+  <meta name="citation_title" content="LG-MVSNet: Local Geometry-Guided Distribution Transport for Multi-View Stereo">
+  <meta name="citation_author" content="Kaiqiang Xiong">
+  <meta name="citation_author" content="Zhaosheng Wang">
+  <meta name="citation_author" content="Wei Shan">
+  <meta name="citation_author" content="Huachen Gao">
+  <meta name="citation_author" content="Maoqing Yao">
+  <meta name="citation_pdf_url" content="https://genie-universal-algorithm.github.io/LG-MVSNet/downloads/paper.pdf">
+  <title>LG-MVSNet | Local Geometry-Guided Distribution Transport</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js" defer></script>
+  <script src="data/results.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="LG-MVSNet home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z M3 9.5l13 7.5 13-7.5 M16 17v13 M16 2v15"/></svg>
+        <span>LG-MVSNet</span>
+      </a>
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="#method" data-i18n="navMethod">Method</a>
+        <a href="#results" data-i18n="navResults">Results</a>
+        <a href="#reconstructions" data-i18n="navGallery">Reconstructions</a>
+        <a href="#resources" data-i18n="navPaper">Paper</a>
+      </nav>
+      <button id="language-toggle" class="language-button" type="button" aria-label="Switch to Chinese">中文</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero container">
+      <div class="venue"><span class="venue-dot"></span><span data-i18n="venue">Preprint</span></div>
+      <h1><span class="method-name">LG-MVSNet</span><span class="title-line" data-i18n="title">Local Geometry-Guided<br>Distribution Transport for Multi-View Stereo</span></h1>
+      <p class="hero-tagline" data-i18n="tagline">Share reliable multi-view evidence through local monocular geometry.</p>
+      <p class="authors" id="authors" data-i18n="authors"><span class="author-name">Kaiqiang Xiong<sup>1</sup></span> <span class="author-name">Zhaosheng Wang<sup>1</sup></span> <span class="author-name">Wei Shan<sup>1</sup></span> <span class="author-name">Huachen Gao<sup>2</sup></span> <span class="author-name">Maoqing Yao<sup>1</sup></span></p>
+      <p class="affiliations" data-i18n="affiliations"><sup>1</sup>AgiBot Genie &nbsp; <sup>2</sup>Westlake University</p>
+      <p class="author-contact"><a href="mailto:xiongkaiqiang@abigot.com">xiongkaiqiang@abigot.com</a></p>
+      <div class="hero-actions">
+        <a class="button primary" href="downloads/paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z M12 2v5h4 M8 10h5 M8 13h5"/></svg><span data-i18n="paper">Paper</span></a>
+        <a id="arxiv-link" class="button secondary" hidden target="_blank" rel="noopener">arXiv ↗</a>
+        <a class="button secondary" href="https://github.com/genie-universal-algorithm/LG-MVSNet" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="button text-button" href="#reconstructions"><span data-i18n="explore">Explore reconstructions</span><span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-showcase">
+        <button class="showcase-scene" type="button" data-scene="scan1" aria-label="View DTU Scan 1 reconstruction">
+          <img src="assets/gallery/scan1.jpg" alt="Colored fused reconstruction of DTU Scan 1" width="1800" height="1350" fetchpriority="high">
+          <span class="scene-overlay"><span>DTU <span class="scene-divider">/</span> Scan 1</span><span class="expand-icon" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="showcase-scene" type="button" data-scene="Family" aria-label="View Family reconstruction">
+          <img src="assets/gallery/Family.jpg" alt="Colored fused reconstruction of the Family scene" width="1800" height="1350" fetchpriority="high">
+          <span class="scene-overlay"><span>Tanks&amp;Temples <span class="scene-divider">/</span> Family</span><span class="expand-icon" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="showcase-scene" type="button" data-scene="Palace" aria-label="View Palace reconstruction">
+          <img src="assets/gallery/Palace.jpg" alt="Colored fused reconstruction of the Palace scene" width="1800" height="1350" fetchpriority="high">
+          <span class="scene-overlay"><span>Tanks&amp;Temples <span class="scene-divider">/</span> Palace</span><span class="expand-icon" aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+      <p class="showcase-caption" data-i18n="showcaseCaption">Dense reconstructions of tabletop objects and large scenes, shown with their fused RGB colors.</p>
+
+      <div class="headline-metrics" aria-label="Key benchmark results">
+        <div class="headline-metric"><span class="metric-label">DTU <span data-i18n="overall">Overall ↓</span></span><strong>0.270 <small>mm</small></strong><span class="metric-note" data-i18n="dtuGain">3.9% lower error than MVSFormer++</span></div>
+        <div class="headline-metric"><span class="metric-label">Tanks&amp;Temples · Intermediate</span><strong>69.47 <small data-i18n="fscore">F-score ↑</small></strong><span class="metric-note" data-i18n="interGain">+2.29 points over MVSFormer++</span></div>
+        <div class="headline-metric"><span class="metric-label">Tanks&amp;Temples · Advanced</span><strong>45.03 <small data-i18n="fscore">F-score ↑</small></strong><span class="metric-note" data-i18n="advGain">+3.43 points over MVSFormer++</span></div>
+      </div>
+    </section>
+
+    <section id="abstract" class="abstract-section container narrow">
+      <span class="eyebrow" data-i18n="abstractLabel">The idea</span>
+      <h2 data-i18n="abstractTitle">Local structure connects ambiguous matches.</h2>
+      <p class="abstract-text" data-i18n="abstract">Multi-view stereo (MVS) produces ambiguous depth distributions in weakly textured and view-dependent regions, even when nearby pixels provide informative matches. Local monocular geometry can connect these observations, but neighboring distributions have different depth candidates and interval widths. We present <strong>LG-MVSNet</strong>, which turns local monocular geometry into mappings for transporting multi-view matching probability mass. Its core, <strong>Local Geometry-Guided Distribution Transport (LGDT)</strong>, learns neighboring hypothesis correspondences from scale-invariant monocular structure and matching confidence. It divides neighboring probability mass among overlapping target intervals, with support-aware weights and a learned gate controlling the imported evidence. Two supporting modules strengthen the matching evidence: Geometry-Conditioned Feature Enhancement (GCFE) injects local monocular and viewing geometry into features, and Cross-View Geometric Guidance (CGG) guides source aggregation with corresponding 3D hypotheses and source depth distributions. With monocular inputs and both supporting modules fixed, LGDT reduces DTU Overall error from 0.277 to 0.270 mm. The complete method achieves the lowest DTU Overall error and the highest mean Tanks&amp;Temples F-score among the compared methods, with 69.47 and 45.03 on the Intermediate and Advanced sets.</p>
+    </section>
+
+    <section id="method" class="section section-tinted">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow" data-i18n="methodLabel">Method</span><h2 data-i18n="methodTitle">Transport evidence along local geometry.</h2><p data-i18n="methodLead">Learn how neighboring depth hypotheses correspond, then share their matching probability mass.</p></div>
+        <figure class="paper-figure framework-figure">
+          <button class="figure-zoom" type="button" data-figure="framework" aria-label="Enlarge method framework"><img src="assets/figures/framework.webp" alt="LG-MVSNet architecture: geometry-conditioned features, cross-view geometric guidance, and local geometry-guided distribution transport" width="2800" height="1340" loading="lazy"><span class="figure-zoom-label" data-i18n="enlarge">Click to enlarge ↗</span></button>
+          <figcaption data-i18n="frameworkCaption">The four-stage cascade combines GCFE, CGG, and LGDT. Local geometry guides correspondence; multi-view matching provides metric depth evidence.</figcaption>
+        </figure>
+        <div class="method-cards">
+          <article class="method-card core-card"><div class="card-top"><span class="card-number">01</span><span class="core-badge" data-i18n="core">Core module</span></div><h3>LGDT</h3><p class="module-name" data-i18n="lgdtName">Local Geometry-Guided Distribution Transport</p><p data-i18n="lgdtText">Learn neighboring hypothesis mappings from local monocular structure. Allocate probability mass over overlapping target intervals, then control the update with support-aware weights and a learned gate.</p></article>
+          <article class="method-card"><div class="card-top"><span class="card-number">02</span></div><h3>GCFE</h3><p class="module-name" data-i18n="gcfeName">Geometry-Conditioned Feature Enhancement</p><p data-i18n="gcfeText">Condition matching features on local monocular structure and camera viewing geometry to strengthen the evidence available to the cascade.</p></article>
+          <article class="method-card"><div class="card-top"><span class="card-number">03</span></div><h3>CGG</h3><p class="module-name" data-i18n="cggName">Cross-View Geometric Guidance</p><p data-i18n="cggText">Exchange cost-volume evidence at corresponding 3D hypotheses and use source depth distributions to guide candidate correlation aggregation.</p></article>
+        </div>
+        <div class="mechanism-block"><div class="mechanism-copy"><h3 data-i18n="mechanismTitle">From a neighbor's peak to a better depth estimate.</h3><p data-i18n="mechanismText">The learned mapping aligns the neighbor's depth hypotheses with the target grid. Interval integration transfers the peak's probability mass, adding evidence close to the ground-truth depth.</p><a href="downloads/figures/transport-mechanism.pdf" target="_blank" rel="noopener" class="inline-link" data-i18n="originalFigure">Original figure PDF ↗</a></div><button type="button" class="figure-zoom mechanism-figure" data-figure="transport-mechanism" aria-label="Enlarge transport mechanism"><img src="assets/figures/transport-mechanism.webp" alt="Real DTU example of neighboring depth distributions before and after LGDT transport" width="2400" height="590" loading="lazy"></button></div>
+      </div>
+    </section>
+
+    <section id="results" class="section container">
+      <div class="section-heading"><span class="eyebrow" data-i18n="resultsLabel">Experiments</span><h2 data-i18n="resultsTitle">Evaluated on DTU and Tanks&amp;Temples.</h2><p data-i18n="resultsLead">Lowest DTU Overall error and highest mean F-score on both Tanks&amp;Temples sets among the compared methods.</p></div>
+      <div class="benchmark-controls"><div class="tabs" role="tablist" aria-label="Benchmark dataset"><button id="tab-dtu" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="benchmark-panel" data-benchmark="dtu">DTU</button><button id="tab-intermediate" class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="benchmark-panel" data-benchmark="intermediate">T&amp;T · Intermediate</button><button id="tab-advanced" class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="benchmark-panel" data-benchmark="advanced">T&amp;T · Advanced</button></div><a id="benchmark-csv" href="downloads/dtu.csv" class="download-link" download><span data-i18n="downloadCsv">Download CSV</span><span aria-hidden="true">↓</span></a></div>
+      <div id="benchmark-panel" role="tabpanel" aria-labelledby="tab-dtu">
+        <p id="benchmark-note" class="table-note"></p>
+        <div class="table-scroll" tabindex="0" aria-label="Benchmark comparison table"><table id="benchmark-table"></table></div>
+        <div class="table-legend"><span><i class="legend-dot ours-dot"></i><span data-i18n="legendOurs">LG-MVSNet</span></span><span><i class="legend-dot best-dot"></i><span data-i18n="legendBest">Best in column</span></span><span data-i18n="sourceNote">Competitor results are quoted from the original papers.</span></div>
+      </div>
+      <noscript><p>Enable JavaScript to explore the interactive tables, or download the <a href="downloads/dtu.csv">DTU</a> and <a href="downloads/tanks.csv">Tanks&amp;Temples</a> results.</p></noscript>
+      <div class="protocol-row"><div><span class="protocol-label" data-i18n="training">Training</span><p data-i18n="trainingText">97 DTU scans · 5 input views · 16 epochs<br>DTU reconstruction results averaged over 3 training runs.</p></div><div><span class="protocol-label" data-i18n="evaluation">Evaluation</span><p data-i18n="evaluationText">DTU: official MATLAB, camera-Z depth<br>Tanks&amp;Temples: BlendedMVS fine-tuning, official F-score.</p></div></div>
+    </section>
+
+    <section id="comparisons" class="section section-tinted">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow" data-i18n="visualLabel">Qualitative results</span><h2 data-i18n="visualTitle">See the reconstructed detail.</h2><p data-i18n="visualLead">Depth predictions, surface coverage, and point-cloud distances in the paper's highlighted regions.</p></div>
+        <div class="tabs comparison-tabs" role="tablist" aria-label="Qualitative comparison"><button id="comparison-depth-comparison" type="button" class="tab active" role="tab" aria-selected="true" aria-controls="comparison-panel" data-comparison="depth-comparison" data-i18n="depthMaps">Depth maps</button><button id="comparison-dtu-pointcloud-comparison" type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="comparison-panel" data-comparison="dtu-pointcloud-comparison" data-i18n="dtuClouds">DTU point clouds</button><button id="comparison-tanks-distance-comparison" type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="comparison-panel" data-comparison="tanks-distance-comparison" data-i18n="tanksDistances">T&amp;T distances</button><button id="comparison-module-ablation" type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="comparison-panel" data-comparison="module-ablation" data-i18n="moduleAblation">Module ablations</button></div>
+        <figure id="comparison-panel" class="paper-figure comparison-figure" role="tabpanel" aria-labelledby="comparison-depth-comparison"><button id="comparison-zoom" type="button" class="figure-zoom" data-figure="depth-comparison" aria-label="Enlarge qualitative comparison"><img id="comparison-image" src="assets/figures/depth-comparison.webp" alt="DTU depth maps compared with MVSFormer++, MonoMVSNet, EC-MVSNet and ground truth" width="2400" height="620" loading="lazy"><span class="figure-zoom-label" data-i18n="enlarge">Click to enlarge ↗</span></button><figcaption id="comparison-caption"></figcaption><a id="comparison-pdf" href="downloads/figures/depth-comparison.pdf" class="inline-link" target="_blank" rel="noopener" data-i18n="originalFigure">Original figure PDF ↗</a></figure>
+      </div>
+    </section>
+
+    <section id="reconstructions" class="section container">
+      <div class="section-heading"><span class="eyebrow" data-i18n="galleryLabel">Reconstruction gallery</span><h2 data-i18n="galleryTitle">36 scenes. One method.</h2><p data-i18n="galleryLead">Explore the full model's colored fused reconstructions: 22 DTU scans, 8 Intermediate scenes, and 6 Advanced scenes.</p></div>
+      <div class="gallery-toolbar"><div class="filter-chips" role="group" aria-label="Filter reconstructions"><button type="button" class="filter-chip active" aria-pressed="true" data-filter="featured"><span data-i18n="featured">Highlights</span><small>6</small></button><button type="button" class="filter-chip" aria-pressed="false" data-filter="dtu">DTU<small>22</small></button><button type="button" class="filter-chip" aria-pressed="false" data-filter="intermediate">Intermediate<small>8</small></button><button type="button" class="filter-chip" aria-pressed="false" data-filter="advanced">Advanced<small>6</small></button><button type="button" class="filter-chip" aria-pressed="false" data-filter="all"><span data-i18n="allScenes">All scenes</span><small>36</small></button></div><label class="scene-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><span class="sr-only" data-i18n="searchLabel">Find a scene</span><input id="scene-search" type="search" placeholder="Find a scene…" data-i18n-placeholder="searchPlaceholder" autocomplete="off"></label></div>
+      <p id="gallery-count" class="gallery-count" aria-live="polite"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <p id="gallery-empty" class="gallery-empty" hidden data-i18n="noScenes">No matching scenes. Try another name or dataset.</p>
+      <noscript><p><a href="downloads/figures/dtu-gallery-1.pdf">DTU reconstructions</a> · <a href="downloads/figures/tanks-intermediate-gallery.pdf">Intermediate reconstructions</a> · <a href="downloads/figures/tanks-advanced-gallery.pdf">Advanced reconstructions</a></p></noscript>
+      <div class="gallery-bottom"><p data-i18n="galleryHint">Click a reconstruction to open the full image. Use the arrow keys to browse.</p><button id="show-all" class="inline-link" type="button" data-i18n="showAll">View all 36 scenes →</button></div>
+    </section>
+
+    <section id="ablations" class="section section-tinted">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow" data-i18n="ablationLabel">Controlled experiments</span><h2 data-i18n="ablationTitle">What makes distribution transport work?</h2><p data-i18n="ablationLead">Paired prior tests and operator ablations isolate the effect of local geometry-guided transport.</p></div>
+        <div class="ablation-grid"><article class="experiment-card"><h3 data-i18n="priorTitle">Transport helps with both monocular priors.</h3><p data-i18n="priorText">The same checkpoint is evaluated with LGDT off and on; GCFE, CGG, inputs, and fusion are fixed within each pair.</p><div class="prior-result"><span>UniK3D</span><span><span class="old-score">0.277</span><span class="result-arrow">→</span><strong>0.270</strong><small>mm</small></span></div><div class="prior-result"><span>Depth Anything V2</span><span><span class="old-score">0.278</span><span class="result-arrow">→</span><strong>0.271</strong><small>mm</small></span></div><p class="experiment-footnote" data-i18n="priorFootnote">DTU Overall error · lower is better · −0.007 mm in each pair</p></article><article class="experiment-card"><h3 data-i18n="operatorTitle">Learned mapping + interval integration.</h3><p data-i18n="operatorText">The supporting modules, monocular inputs, training, and fusion are fixed.</p><div class="table-scroll"><table id="operator-table" class="compact-table"></table></div></article></div>
+        <details class="ablation-details"><summary><span data-i18n="fullAblation">Full module ablation table</span><span aria-hidden="true">+</span></summary><div class="table-scroll"><table id="module-table" class="compact-table"></table></div><a href="downloads/module-ablation.csv" class="inline-link" download data-i18n="downloadCsv">Download CSV</a></details>
+        <div class="efficiency-strip"><div><strong>0.794 <small>s</small></strong><span data-i18n="totalInference">MVS + five-view monocular inference</span></div><div><strong>2.88 <small>GiB</small></strong><span data-i18n="peakMemory">Peak MVS memory with cached priors</span></div><div><strong>435</strong><span data-i18n="lgdtParams">LGDT trainable parameters</span></div></div><p class="efficiency-note" data-i18n="efficiencyNote">H100 · FP32 · batch size 1 · five 1152 × 1536 views · 30 repetitions · fusion excluded. Memory excludes the monocular predictor.</p>
+      </div>
+    </section>
+
+    <section id="resources" class="section container resources-section">
+      <div class="section-heading"><span class="eyebrow" data-i18n="resourcesLabel">Read the work</span><h2 data-i18n="resourcesTitle">Paper and project resources.</h2><p data-i18n="resourcesLead">The paper, experimental tables, and complete scene reconstructions.</p></div>
+      <div class="resource-grid"><a class="resource-card" href="downloads/paper.pdf" target="_blank" rel="noopener"><span class="resource-icon" aria-hidden="true">01</span><h3 data-i18n="paper">Paper</h3><p data-i18n="paperDesc">Method, benchmark results, and controlled ablations.</p><span class="resource-meta"><span>PDF · 10 <span data-i18n="pages">pages</span></span><span aria-hidden="true">↗</span></span></a><a class="resource-card" href="https://github.com/genie-universal-algorithm/LG-MVSNet" target="_blank" rel="noopener"><span class="resource-icon" aria-hidden="true">02</span><h3 data-i18n="repositoryTitle">GitHub repository</h3><p data-i18n="repositoryDesc">Website files and project updates.</p><span class="resource-meta"><span>GitHub</span><span aria-hidden="true">↗</span></span></a></div>
+      <div class="additional-downloads"><span data-i18n="downloadResults">Experimental results:</span><a href="downloads/dtu.csv" download>DTU ↗</a><a href="downloads/tanks.csv" download>Tanks&amp;Temples ↗</a><a href="downloads/module-ablation.csv" download data-i18n="moduleCsv">Modules ↗</a><a href="downloads/transport-ablation.csv" download data-i18n="transportCsv">Transport ↗</a><a href="downloads/efficiency.csv" download data-i18n="efficiencyCsv">Efficiency ↗</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><span>LG-MVSNet <span class="footer-divider">/</span> <span data-i18n="footerVenue">Preprint</span></span><a href="#top" data-i18n="backTop">Back to top ↑</a></div></footer>
+
+  <dialog id="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><div><h2 id="dialog-title"></h2><p id="dialog-subtitle"></p></div><button id="dialog-close" class="icon-button" type="button" aria-label="Close image">×</button></div>
+    <div id="dialog-view" class="dialog-view"><img id="dialog-image" alt=""></div>
+    <div class="dialog-bottom"><div class="dialog-navigation"><button id="dialog-prev" class="icon-button" type="button" aria-label="Previous image">←</button><span id="dialog-position"></span><button id="dialog-next" class="icon-button" type="button" aria-label="Next image">→</button></div><div class="zoom-controls"><button id="zoom-out" type="button" class="icon-button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" class="fit-button" data-i18n="fit">Fit</button><button id="zoom-in" type="button" class="icon-button" aria-label="Zoom in">+</button></div><a id="dialog-download" class="inline-link" href="" download data-i18n="downloadImage">Download image ↓</a></div>
+  </dialog>
+</body>
+</html>

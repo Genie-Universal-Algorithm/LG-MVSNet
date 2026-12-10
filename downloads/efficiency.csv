@@ -1,0 +1,7 @@
+Method,Trainable_Total_M,MVS_s,Monocular_s,Total_s,Peak_MVS_GiB
+MVSFormer++,39.47/126.05,0.497,--,0.497,3.47
++ buffer release,--,--,--,--,2.74
+MonoMVSNet,2.89/27.68,0.211,0.064,0.275,2.92
+EC-MVSNet,2.85/100.32,0.547,0.025,0.572,3.36
+Without LGDT,39.48/243.30,0.644,0.087,0.731,2.88
+LG-MVSNet,39.49/243.30,0.707,0.087,0.794,2.88

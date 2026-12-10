@@ -1,0 +1,6 @@
+Operator,Accuracy_mm,Completeness_mm,Overall_mm
+No transport,0.310,0.244,0.277
+No geometric mapping,0.310,0.240,0.275
+Mapped point sampling,0.310,0.236,0.273
+Fixed monocular mapping (β=1),0.310,0.236,0.273
+LGDT (interval integration),0.296,0.244,0.270
